@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://edwilsontricoaching.github.io/sitemap.xml

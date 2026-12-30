@@ -730,6 +730,10 @@ header.past .hbw span{max-width:0;opacity:0;margin-left:0}
 
 
 .verr{margin:12px 0 0;color:#fff;font:400 14px/1.4 var(--text);text-align:center}.verr a{color:var(--cyan)}
+
+/* Footer links wrap on small phones */
+footer .wrap{flex-wrap:wrap;row-gap:10px}
+.fl2{flex-wrap:wrap;row-gap:8px}
 </style>
 </head>
 <body>
@@ -783,7 +787,7 @@ header.past .hbw span{max-width:0;opacity:0;margin-left:0}
 </main>
 
 <div class="vmod" id="vmod" hidden><div class="vbox"><button type="button" class="vx" aria-label="Close video">×</button><video id="vid" src="edwilsontri-intro.mp4" controls playsinline preload="metadata"></video></div></div>
-<footer><div class="wrap"><span>© <span id="yr">2026</span> edwilsontri coaching</span><nav class="fl2" aria-label="Contact"><a href="https://www.instagram.com/edwilsontri" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://wa.me/447483808848?text=Hi%20Ed%2C%20I%20found%20your%20website%20and%20I%E2%80%99m%20interested%20in%201%3A1%20coaching.%20I%E2%80%99d%20like%20to%20start%20with%20a%20trial%20month.%0A%0AMy%20main%20goal%20race%20is%3A%20" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="mailto:edwilsontri@gmail.com?subject=Coaching%20enquiry">Email</a><a href="athlete-handbook.pdf" target="_blank" rel="noopener">Handbook</a></nav></div></footer>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> edwilsontri coaching</span><nav class="fl2" aria-label="Contact"><a href="https://www.instagram.com/edwilsontri" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://wa.me/447483808848?text=Hi%20Ed%2C%20I%20found%20your%20website%20and%20I%E2%80%99m%20interested%20in%201%3A1%20coaching.%20I%E2%80%99d%20like%20to%20start%20with%20a%20trial%20month.%0A%0AMy%20main%20goal%20race%20is%3A%20" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="mailto:edwilsontri@gmail.com?subject=Coaching%20enquiry">Email</a><a href="athlete-handbook.pdf" target="_blank" rel="noopener">Handbook</a><a href="privacy.html">Privacy</a></nav></div></footer>
 <script>(function(){var d=new Date();document.getElementById("yr").textContent=d.getFullYear();var a=d.getFullYear()-2001;if(d.getMonth()<0||(d.getMonth()===0&&d.getDate()<25))a--;document.getElementById("age").textContent=a})()</script>
 <script>(function(){document.querySelectorAll(".cols,.g").forEach(function(r){var rows=r.classList.contains("g8")&&matchMedia("(max-width:619px)").matches?2:1,n=Math.ceil(r.children.length/rows),w=document.createElement("div");w.className="swipe "+(r.classList.contains("g")?"sw-g":"sw-c");w.setAttribute("aria-hidden","true");var h='<span class="sw-l">Swipe <span class="sw-a">→</span></span><span class="sw-d">';for(var i=0;i<n;i++)h+='<i'+(i?'':' class="on"')+'></i>';w.innerHTML=h+'</span>';r.after(w);var d=w.querySelectorAll(".sw-d i"),c={};function step(){return r.children[0].offsetWidth+12}r.addEventListener("scroll",function(){var k=Math.round(r.scrollLeft/step());if(r.scrollLeft+r.clientWidth>=r.scrollWidth-4)k=n-1;d.forEach(function(x,j){x.classList.toggle("on",j===k)});c.textContent=k+1;w.classList.toggle("end",k===n-1)},{passive:true});d.forEach(function(x,j){x.addEventListener("click",function(e){e.stopPropagation();r.scrollTo({left:j*step(),behavior:"smooth"})})});w.querySelector(".sw-a").addEventListener("click",function(){r.scrollBy({left:step(),behavior:"smooth"})})})})()</script>
 <script>(function(){var h=document.querySelector("header"),ly=scrollY;function fit(){h.classList.remove("mini");document.body.style.setProperty("--hh",h.offsetHeight+"px");document.documentElement.style.scrollPaddingTop=h.offsetHeight+"px"}fit();addEventListener("resize",fit);addEventListener("load",fit);addEventListener("scroll",function(){var y=scrollY;if(y>140&&y>ly+4)h.classList.add("mini");else if(y<ly-4||y<140)h.classList.remove("mini");ly=y},{passive:true})})()</script>

@@ -1169,7 +1169,7 @@ header.past .hbtns .hb:not(.hbw){padding:0 9px!important;font-size:11.5px!import
 /*navEven*/
 nav.top{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:0!important}
 nav.top a{justify-content:center!important;text-align:center;border-radius:10px;-webkit-tap-highlight-color:transparent;padding-left:0!important;padding-right:0!important;margin:0!important}
-nav.top a:active,nav.top a:focus-visible{background:rgba(255,255,255,.07);outline:none}
+nav.top a:active{background:none}
 header .hbtns .hb{-webkit-tap-highlight-color:transparent}
 @media(min-width:900px){
 header .hbtns .hb.hbw,header.past .hbtns .hb.hbw{width:auto!important;min-width:0!important;padding:0 14px!important;gap:8px!important}
@@ -1240,6 +1240,12 @@ header:not(.past) nav.top{display:none!important}
 @media(max-width:620px){.mq-i{font-size:16px;margin-right:40px}}
 @media(prefers-reduced-motion:reduce){.mq{overflow-x:auto}.mq-t{animation:none}}
 .hero .rtk{box-shadow:0 0 26px -6px rgba(45,226,230,.45),0 0 0 1px rgba(45,226,230,.18)!important}
+/*navline*/
+nav.top a{position:relative;-webkit-tap-highlight-color:transparent;background:none!important}
+nav.top a:focus:not(:focus-visible){outline:none!important}
+nav.top a::after{content:"";position:absolute;left:50%;bottom:4px;width:0;height:2px;border-radius:2px;background:#2DE2E6;transform:translateX(-50%);transition:width .25s ease}
+nav.top a.on::after{width:min(46px,60%)}
+nav.top a.on{color:#fff!important}
 </style>
 <div class="a2m" id="a2m" hidden role="dialog" aria-modal="true" aria-labelledby="a2ttl"><div class="a2c">
 <button type="button" class="a2x" aria-label="Close">×</button>
@@ -1270,5 +1276,7 @@ if(e.target===m||e.target.closest('.a2x'))close();var t=e.target.closest&&e.targ
 d.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()});})();</script><script>(function(){var h=document.querySelector("header");document.querySelectorAll('nav.top a[href^="#"]').forEach(function(a){a.addEventListener("click",function(e){var s=document.querySelector(a.getAttribute("href"));if(!s)return;var k=s.querySelector(".k")||s;e.preventDefault();var y=k.getBoundingClientRect().top+scrollY-(h?h.offsetHeight:0)-28;scrollTo({top:Math.max(0,y),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});history.replaceState(null,"",a.getAttribute("href"))})})})()</script><script>(function(){var mq=document.querySelector(".mq");if(!mq)return;var R=[["Media City Half Marathon", "2027-02-21", "run", 1, "Salford"], ["Harrogate Triathlon", "2027-04-25", "tri", 3, "Harrogate"], ["Leeds Half Marathon", "2027-05-09", "run", 2, "Leeds"], ["Keswick Mountain Festival", "2027-05-21", "tri", 2, "Keswick"], ["IRONMAN 70.3 Bolton", "2027-06-06", "tri", 1, "Bolton"], ["Ripon Triathlon Festival", "2027-07-10", "tri", 4, "Ripon"], ["Outlaw Middle", "2027-07-25", "tri", 1, "Nottingham"], ["IRONMAN 70.3 Erkner", "2027-09-12", "tri", 2, "Erkner"], ["IRONMAN 70.3 Weymouth", "2027-09-12", "tri", 3, "Weymouth"], ["Yorkshire Marathon", "2027-10-17", "run", 1, "York"]];var now=new Date();now.setHours(0,0,0,0);
 var D=function(s){return new Date(s+"T00:00:00")},starts=R.reduce(function(a,r){return a+r[3]},0),tri=R.filter(function(r){return r[2]==="tri"}).length,run=R.length-tri,done=R.filter(function(r){return D(r[1])<now}).length,abroad=R.filter(function(r){return r[4]==="Erkner"}).length,M=["January","February","March","April","May","June","July","August","September","October","November","December"];
 var I='<i>/</i>',it=['2027 season'+I+'<b>'+R.length+' races</b>'+I+'<b>'+starts+' race starts</b>','<b>'+tri+' triathlons</b>'+I+'<b>'+run+' running races</b>'+(abroad?I+'<b>'+abroad+' abroad</b>':''),'Races done'+I+'<b>'+done+' of '+R.length+'</b>','Season runs'+I+'<b>'+M[D(R[0][1]).getMonth()]+' to '+M[D(R[R.length-1][1]).getMonth()]+'</b>'];
-var g='<div class="mq-g">'+it.map(function(h){return '<span class="mq-i">'+h+'</span>'}).join("")+'</div>',tr=mq.querySelector(".mq-t");tr.innerHTML=g;var one=tr.firstChild.scrollWidth||1200,reps=Math.max(1,Math.ceil((innerWidth+200)/one)),h=g;for(var i=1;i<reps;i++)h+=g;tr.innerHTML=h+h;tr.style.setProperty("--mqd",Math.round(tr.scrollWidth/2/60)+"s")})()</script></body>
+var g='<div class="mq-g">'+it.map(function(h){return '<span class="mq-i">'+h+'</span>'}).join("")+'</div>',tr=mq.querySelector(".mq-t");tr.innerHTML=g;var one=tr.firstChild.scrollWidth||1200,reps=Math.max(1,Math.ceil((innerWidth+200)/one)),h=g;for(var i=1;i<reps;i++)h+=g;tr.innerHTML=h+h;tr.style.setProperty("--mqd",Math.round(tr.scrollWidth/2/60)+"s")})()</script><script>(function(){var L=[].slice.call(document.querySelectorAll('nav.top a[href^="#"]')),S=L.map(function(a){return document.querySelector(a.getAttribute('href'))}),h=document.querySelector('header'),raf=0;
+function upd(){raf=0;var y=(h?h.offsetHeight:0)+120,cur=-1;S.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=y)cur=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=S.length-1;L.forEach(function(a,i){a.classList.toggle('on',i===cur)})}
+addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd()})()</script></body>
 </html>

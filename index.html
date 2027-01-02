@@ -1261,6 +1261,15 @@ p{text-wrap:pretty}
 /*navglow*/
 nav.top a::after{box-shadow:0 0 10px 1px rgba(45,226,230,.7)}
 @media (hover:hover) and (pointer:fine){nav.top a:hover::after{width:min(46px,60%)}nav.top a:hover{color:#fff!important}}
+/*ctashim*/
+.hero .hact .hcta:not(.hwv){position:relative;overflow:hidden;isolation:isolate}
+.hero .hact .hcta:not(.hwv)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;background:linear-gradient(105deg,transparent 0 22%,rgba(255,105,180,.55) 32%,rgba(186,120,255,.6) 38%,rgba(90,160,255,.6) 44%,rgba(45,226,230,.6) 50%,rgba(140,255,170,.5) 56%,rgba(255,226,120,.5) 62%,transparent 74% 100%) no-repeat;background-size:300% 100%;background-position:var(--oilp) 0;mix-blend-mode:multiply;opacity:.42;animation:oilpos 2.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.hero .hact .hcta:not(.hwv)::after{animation:none;opacity:0}}
+
+/*hdrshim*/
+.hbtns a.hb[href^="https://wa.me"]{position:relative;overflow:hidden;isolation:isolate}
+.hbtns a.hb[href^="https://wa.me"]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;background:linear-gradient(105deg,transparent 0 22%,rgba(255,105,180,.55) 32%,rgba(186,120,255,.6) 38%,rgba(90,160,255,.6) 44%,rgba(45,226,230,.6) 50%,rgba(140,255,170,.5) 56%,rgba(255,226,120,.5) 62%,transparent 74% 100%) no-repeat;background-size:300% 100%;background-position:var(--oilp) 0;mix-blend-mode:multiply;opacity:.42;animation:oilpos 2.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.hbtns a.hb[href^="https://wa.me"]::after{animation:none;opacity:0}}
 </style>
 <div class="a2m" id="a2m" hidden role="dialog" aria-modal="true" aria-labelledby="a2ttl"><div class="a2c">
 <button type="button" class="a2x" aria-label="Close">×</button>
